@@ -8,11 +8,7 @@ cap = cv2.VideoCapture(0)
 BaseOptions = mp.tasks.BaseOptions
 HandLandmarker = mp.tasks.vision.HandLandmarker
 HandLandmarkerOptions = mp.tasks.vision.HandLandmarkerOptions
-HandLandmarkerResult = mp.tasks.vision.HandLandmarkerResult
 VisionRunningMode = mp.tasks.vision.RunningMode
-
-mpDraw = mp.tasks.vision.drawing_utils
-mpStyles = mp.tasks.vision.drawing_styles
 
 options = HandLandmarkerOptions(
     base_options=BaseOptions(model_asset_path='hand_landmarker.task'),
@@ -39,16 +35,13 @@ while True:
             for id, lm in enumerate(hand_landmarks):
                 h, w, c = img.shape
                 cx, cy = int(lm.x * w), int(lm.y * h)
-                print(id, cx, cy)
                 if id == 0:
                     cv2.circle(img, (cx, cy), 10, (255, 0, 255), cv2.FILLED)
 
-            mpDraw.draw_landmarks(
+            mp.tasks.vision.drawing_utils.draw_landmarks(
                 img,
                 hand_landmarks,
-                mp.tasks.vision.HandLandmarksConnections.HAND_CONNECTIONS,
-                mpStyles.get_default_hand_landmarks_style(),
-                mpStyles.get_default_hand_connections_style()
+                mp.tasks.vision.HandLandmarksConnections.HAND_CONNECTIONS
             )
 
     cTime = time.time()
